@@ -11,7 +11,7 @@ const schema = z.object({
   APP_URL: z.string().default("http://localhost:3000"),
   API_PUBLIC_URL: z.string().default("http://localhost:4000"),
   REDIS_URL: z.string().optional(),
-  PY_SERVICE_URL: z.string().default("http://localhost:8000"),
+  PY_SERVICE_URL: z.string().trim().default("http://localhost:8000").transform((v) => v.replace(/\/+$/, "")),
   INTERNAL_TOKEN: z.string().min(16).default("dev-internal-token-change-me"),
   PAYMENT_WEBHOOK_SECRET: z.string().min(8).default("whsec_dev_mock"),
   MEDIA_SIGNING_SECRET: z.string().min(8).default("media_dev_mock"),

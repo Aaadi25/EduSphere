@@ -1,3 +1,4 @@
+import { logger } from "../lib/logger";
 import { Router } from "express";
 import rateLimit from "express-rate-limit";
 import { z } from "zod";
@@ -41,12 +42,14 @@ aiRouter.post("/ask", requireAuth, aiLimiter, async (req, res) => {
       body: JSON.stringify({ question: b.question, course_id: b.courseId ?? null, history: b.history }),
       signal: AbortSignal.any([ctl.signal, AbortSignal.timeout(30000)])
     });
-  } catch {
+  } catch (e: any) {
     inc("ai_unavailable_total");
+    logger.warn({ requestId: String(req.id), pyUrl: config.PY_SERVICE_URL, err: e?.cause?.code ?? e?.name ?? e?.message }, "ai ask: python service unreachable");
     throw new AppError(503, "AI_UNAVAILABLE", "Assistant is temporarily unavailable. You can keep learning normally.");
   }
   if (!upstream.ok || !upstream.body) {
     inc("ai_unavailable_total");
+    logger.warn({ requestId: String(req.id), pyStatus: upstream.status }, upstream.status === 401 || upstream.status === 403 ? "ai ask: INTERNAL_TOKEN mismatch between api and py" : "ai ask: python service error");
     throw new AppError(upstream.status === 429 ? 429 : 503, upstream.status === 429 ? "AI_RATE_LIMITED" : "AI_UNAVAILABLE", "Assistant is temporarily unavailable. You can keep learning normally.");
   }
   res.setHeader("content-type", "text/event-stream");
