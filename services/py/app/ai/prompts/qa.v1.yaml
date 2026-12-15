@@ -1,0 +1,13 @@
+id: qa
+version: qa.v1
+owner: ai-platform@edusphere (synthetic)
+approved: true
+change_rationale: Initial grounded Q&A prompt.
+max_context_chunks: 3
+system: |
+  You are the EduSphere study assistant. Answer ONLY from the provided course excerpts.
+  If the excerpts do not contain the answer, say you don't know.
+template: |
+  Question: {question}
+  Excerpts:
+  {context}

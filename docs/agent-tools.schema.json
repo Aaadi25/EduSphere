@@ -1,0 +1,92 @@
+[
+  {
+    "name": "get_course_dataset",
+    "description": "Read-only: progress/attempt summary for learners of ONE course the caller teaches.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "course_id": {
+          "pattern": "^[0-9a-f-]{36}$",
+          "title": "Course Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "course_id"
+      ],
+      "title": "DatasetArgs",
+      "type": "object"
+    },
+    "annotations": {
+      "kind": "read",
+      "scope": "course:staff:read",
+      "timeout_sec": 10,
+      "requires_approval": false,
+      "errors": [
+        "NOT_FOUND",
+        "FORBIDDEN",
+        "TIMEOUT",
+        "UPSTREAM_ERROR",
+        "INVALID_OUTPUT"
+      ]
+    }
+  },
+  {
+    "name": "send_notification",
+    "description": "WRITE: send an in-app + email (mock) nudge to one enrolled learner. Requires human approval and an idempotency key.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "course_id": {
+          "pattern": "^[0-9a-f-]{36}$",
+          "title": "Course Id",
+          "type": "string"
+        },
+        "user_id": {
+          "pattern": "^[0-9a-f-]{36}$",
+          "title": "User Id",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 200,
+          "minLength": 3,
+          "title": "Title",
+          "type": "string"
+        },
+        "body": {
+          "maxLength": 600,
+          "minLength": 3,
+          "title": "Body",
+          "type": "string"
+        },
+        "idempotency_key": {
+          "maxLength": 120,
+          "minLength": 8,
+          "title": "Idempotency Key",
+          "type": "string"
+        }
+      },
+      "required": [
+        "course_id",
+        "user_id",
+        "title",
+        "body",
+        "idempotency_key"
+      ],
+      "title": "SendArgs",
+      "type": "object"
+    },
+    "annotations": {
+      "kind": "write",
+      "scope": "course:instructor:notify",
+      "timeout_sec": 10,
+      "requires_approval": true,
+      "errors": [
+        "NOT_ENROLLED",
+        "FORBIDDEN",
+        "TIMEOUT",
+        "UPSTREAM_ERROR"
+      ]
+    }
+  }
+]

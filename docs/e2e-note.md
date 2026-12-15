@@ -1,0 +1,1 @@
+Playwright spec in apps/web/e2e/smoke.spec.ts runs against a running stack: `cd apps/web; $env:E2E_BASE_URL="http://localhost:3000"; npx playwright test` (needs `npx playwright install chromium`). Not part of CI.

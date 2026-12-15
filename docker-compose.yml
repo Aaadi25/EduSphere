@@ -1,0 +1,77 @@
+# Full local stack. Usage: docker compose up --build   then: docker compose run --rm migrate
+name: edusphere
+x-api-env: &api-env
+  NODE_ENV: production
+  DATABASE_URL: postgres://postgres:postgres@db:5432/edusphere
+  JWT_SECRET: ${JWT_SECRET:-local-dev-jwt-secret-change-me}
+  INTERNAL_TOKEN: ${INTERNAL_TOKEN:-local-dev-internal-token-123}
+  PAYMENT_WEBHOOK_SECRET: ${PAYMENT_WEBHOOK_SECRET:-whsec_local}
+  MEDIA_SIGNING_SECRET: ${MEDIA_SIGNING_SECRET:-media_local}
+  CORS_ORIGIN: http://localhost:3000
+  APP_URL: http://localhost:3000
+  API_PUBLIC_URL: http://localhost:4000
+  PY_SERVICE_URL: http://py:8000
+  REDIS_URL: redis://redis:6379
+  AI_ENABLED: ${AI_ENABLED:-true}
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment: { POSTGRES_PASSWORD: postgres, POSTGRES_DB: edusphere }
+    volumes: [pgdata:/var/lib/postgresql/data]
+    networks: [data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U postgres"], interval: 5s, retries: 10 }
+  redis:
+    image: redis:7-alpine
+    networks: [data]
+    healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 5s, retries: 10 }
+  migrate:
+    build: ./apps/api
+    command: sh -c "node dist/scripts/migrate.js && node dist/scripts/seed.js"
+    environment: *api-env
+    networks: [data]
+    depends_on: { db: { condition: service_healthy } }
+    profiles: [tools]
+  api:
+    build: ./apps/api
+    environment: *api-env
+    ports: ["4000:4000"]
+    networks: [data, app]
+    depends_on: { db: { condition: service_healthy }, redis: { condition: service_healthy } }
+    deploy: { resources: { limits: { cpus: "1", memory: 512M } } }
+    restart: unless-stopped
+  worker:
+    build: ./apps/api
+    command: ["node", "dist/worker.js"]
+    environment: *api-env
+    networks: [data]
+    depends_on: { redis: { condition: service_healthy }, db: { condition: service_healthy } }
+    deploy: { resources: { limits: { cpus: "0.5", memory: 256M } } }
+    restart: unless-stopped
+  py:
+    build: ./services/py
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/edusphere
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:-local-dev-internal-token-123}
+      API_INTERNAL_URL: http://api:4000
+      AI_ENABLED: ${AI_ENABLED:-true}
+      AI_PROVIDER: ${AI_PROVIDER:-mock}
+      AI_FALLBACK_PROVIDER: mock
+      PROMPT_QA_VERSION: ${PROMPT_QA_VERSION:-qa.v2}
+    networks: [data, app]
+    depends_on: { db: { condition: service_healthy } }
+    deploy: { resources: { limits: { cpus: "1", memory: 512M } } }
+    restart: unless-stopped
+  web:
+    build: ./apps/web
+    environment: { API_URL: http://localhost:4000 }
+    ports: ["3000:3000"]
+    networks: [app]
+    depends_on: [api]
+    restart: unless-stopped
+
+networks:
+  data: { internal: false }
+  app: {}
+volumes:
+  pgdata: {}

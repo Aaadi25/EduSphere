@@ -1,0 +1,1761 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "EduSphere Python Service",
+  "description": "Grading, analytics, retrieval and agent service. Internal: called by the Express API with x-internal-token.",
+  "version": "1.0.0"
+ },
+ "paths": {
+  "/health": {
+   "get": {
+    "summary": "Health",
+    "operationId": "health_health_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/ready": {
+   "get": {
+    "summary": "Ready",
+    "operationId": "ready_ready_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/metrics": {
+   "get": {
+    "summary": "Metrics Ep",
+    "operationId": "metrics_ep_metrics_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "text/plain": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/grade/mcq": {
+   "post": {
+    "summary": "Grade Mcq",
+    "operationId": "grade_mcq_grade_mcq_post",
+    "parameters": [
+     {
+      "name": "x-internal-token",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Internal-Token"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/GradeIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/grade/mcq/batch": {
+   "post": {
+    "summary": "Grade Batch",
+    "operationId": "grade_batch_grade_mcq_batch_post",
+    "parameters": [
+     {
+      "name": "x-internal-token",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Internal-Token"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/BatchGradeIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/grade/rubric": {
+   "post": {
+    "summary": "Grade Rubric",
+    "operationId": "grade_rubric_grade_rubric_post",
+    "parameters": [
+     {
+      "name": "x-internal-token",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Internal-Token"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RubricIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/import/questions-csv": {
+   "post": {
+    "summary": "Import Csv",
+    "operationId": "import_csv_import_questions_csv_post",
+    "parameters": [
+     {
+      "name": "x-internal-token",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Internal-Token"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CsvIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/assignments/metadata": {
+   "post": {
+    "summary": "Assignment Meta",
+    "operationId": "assignment_meta_assignments_metadata_post",
+    "parameters": [
+     {
+      "name": "x-internal-token",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Internal-Token"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/MetaIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/certificates/prepare": {
+   "post": {
+    "summary": "Cert Prepare",
+    "operationId": "cert_prepare_certificates_prepare_post",
+    "parameters": [
+     {
+      "name": "x-internal-token",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Internal-Token"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CertIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/analytics/course": {
+   "post": {
+    "summary": "Analytics",
+    "operationId": "analytics_analytics_course_post",
+    "parameters": [
+     {
+      "name": "x-internal-token",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Internal-Token"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CourseAnalyticsIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/ai/ingest": {
+   "post": {
+    "summary": "Ingest",
+    "operationId": "ingest_ai_ingest_post",
+    "parameters": [
+     {
+      "name": "x-internal-token",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Internal-Token"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/IngestIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/ai/documents/delete": {
+   "post": {
+    "summary": "Delete Doc",
+    "operationId": "delete_doc_ai_documents_delete_post",
+    "parameters": [
+     {
+      "name": "x-internal-token",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Internal-Token"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DeleteDocIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/ai/ask": {
+   "post": {
+    "summary": "Ask",
+    "operationId": "ask_ai_ask_post",
+    "parameters": [
+     {
+      "name": "x-request-id",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Request-Id"
+      }
+     },
+     {
+      "name": "x-internal-token",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Internal-Token"
+      }
+     },
+     {
+      "name": "x-user-context",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-User-Context"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AskIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/ai/ask/stream": {
+   "post": {
+    "summary": "Ask Stream",
+    "description": "Server-sent events: meta (sources) -> token* -> done. Progressive rendering on the client.",
+    "operationId": "ask_stream_ai_ask_stream_post",
+    "parameters": [
+     {
+      "name": "x-request-id",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Request-Id"
+      }
+     },
+     {
+      "name": "x-internal-token",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Internal-Token"
+      }
+     },
+     {
+      "name": "x-user-context",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-User-Context"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AskIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/ai/prompts": {
+   "get": {
+    "summary": "Prompt Versions",
+    "operationId": "prompt_versions_ai_prompts_get",
+    "parameters": [
+     {
+      "name": "x-internal-token",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Internal-Token"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/agent/runs": {
+   "post": {
+    "summary": "Start Run",
+    "operationId": "start_run_agent_runs_post",
+    "parameters": [
+     {
+      "name": "x-internal-token",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Internal-Token"
+      }
+     },
+     {
+      "name": "x-user-context",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-User-Context"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RunIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/agent/runs/{run_id}": {
+   "get": {
+    "summary": "Get Run",
+    "operationId": "get_run_agent_runs__run_id__get",
+    "parameters": [
+     {
+      "name": "run_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Run Id"
+      }
+     },
+     {
+      "name": "x-internal-token",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Internal-Token"
+      }
+     },
+     {
+      "name": "x-user-context",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-User-Context"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/agent/runs/{run_id}/decision": {
+   "post": {
+    "summary": "Decide",
+    "operationId": "decide_agent_runs__run_id__decision_post",
+    "parameters": [
+     {
+      "name": "run_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Run Id"
+      }
+     },
+     {
+      "name": "x-internal-token",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Internal-Token"
+      }
+     },
+     {
+      "name": "x-user-context",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-User-Context"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DecisionIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/mcp": {
+   "post": {
+    "summary": "Mcp",
+    "operationId": "mcp_mcp_post",
+    "parameters": [
+     {
+      "name": "x-internal-token",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Internal-Token"
+      }
+     },
+     {
+      "name": "x-user-context",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-User-Context"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RpcIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "AskIn": {
+    "properties": {
+     "question": {
+      "type": "string",
+      "maxLength": 1000,
+      "minLength": 3,
+      "title": "Question"
+     },
+     "course_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Course Id"
+     },
+     "history": {
+      "items": {
+       "type": "object"
+      },
+      "type": "array",
+      "maxItems": 10,
+      "title": "History",
+      "default": []
+     }
+    },
+    "type": "object",
+    "required": [
+     "question"
+    ],
+    "title": "AskIn"
+   },
+   "AttemptIn": {
+    "properties": {
+     "percent": {
+      "type": "number",
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "title": "Percent"
+     },
+     "passed": {
+      "type": "boolean",
+      "title": "Passed"
+     }
+    },
+    "type": "object",
+    "required": [
+     "percent",
+     "passed"
+    ],
+    "title": "AttemptIn"
+   },
+   "BatchGradeIn": {
+    "properties": {
+     "questions": {
+      "items": {
+       "$ref": "#/components/schemas/Question"
+      },
+      "type": "array",
+      "maxItems": 200,
+      "minItems": 1,
+      "title": "Questions"
+     },
+     "submissions": {
+      "items": {
+       "additionalProperties": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "items": {
+           "type": "string"
+          },
+          "type": "array"
+         }
+        ]
+       },
+       "type": "object"
+      },
+      "type": "array",
+      "maxItems": 10000,
+      "title": "Submissions"
+     }
+    },
+    "type": "object",
+    "required": [
+     "questions",
+     "submissions"
+    ],
+    "title": "BatchGradeIn"
+   },
+   "CertIn": {
+    "properties": {
+     "learner_name": {
+      "type": "string",
+      "title": "Learner Name"
+     },
+     "course_title": {
+      "type": "string",
+      "title": "Course Title"
+     },
+     "serial": {
+      "type": "string",
+      "pattern": "^ES-\\d{4}-[A-F0-9]{10}$",
+      "title": "Serial"
+     },
+     "issued_at": {
+      "type": "string",
+      "title": "Issued At"
+     },
+     "scores": {
+      "items": {
+       "type": "object"
+      },
+      "type": "array",
+      "title": "Scores",
+      "default": []
+     }
+    },
+    "type": "object",
+    "required": [
+     "learner_name",
+     "course_title",
+     "serial",
+     "issued_at"
+    ],
+    "title": "CertIn"
+   },
+   "CourseAnalyticsIn": {
+    "properties": {
+     "course_id": {
+      "type": "string",
+      "title": "Course Id"
+     },
+     "as_of": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "As Of"
+     },
+     "learners": {
+      "items": {
+       "$ref": "#/components/schemas/LearnerIn"
+      },
+      "type": "array",
+      "maxItems": 50000,
+      "title": "Learners"
+     }
+    },
+    "type": "object",
+    "required": [
+     "course_id",
+     "learners"
+    ],
+    "title": "CourseAnalyticsIn"
+   },
+   "Criterion": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "criterion": {
+      "type": "string",
+      "title": "Criterion"
+     },
+     "max": {
+      "type": "integer",
+      "maximum": 100.0,
+      "minimum": 1.0,
+      "title": "Max"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "criterion",
+     "max"
+    ],
+    "title": "Criterion"
+   },
+   "CsvIn": {
+    "properties": {
+     "csv": {
+      "type": "string",
+      "maxLength": 500000,
+      "minLength": 1,
+      "title": "Csv"
+     }
+    },
+    "type": "object",
+    "required": [
+     "csv"
+    ],
+    "title": "CsvIn"
+   },
+   "DecisionIn": {
+    "properties": {
+     "approve": {
+      "type": "boolean",
+      "title": "Approve"
+     },
+     "note": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Note"
+     }
+    },
+    "type": "object",
+    "required": [
+     "approve"
+    ],
+    "title": "DecisionIn"
+   },
+   "DeleteDocIn": {
+    "properties": {
+     "tenant_id": {
+      "type": "string",
+      "title": "Tenant Id"
+     },
+     "source_type": {
+      "type": "string",
+      "title": "Source Type"
+     },
+     "source_id": {
+      "type": "string",
+      "title": "Source Id"
+     }
+    },
+    "type": "object",
+    "required": [
+     "tenant_id",
+     "source_type",
+     "source_id"
+    ],
+    "title": "DeleteDocIn"
+   },
+   "DocIn": {
+    "properties": {
+     "tenant_id": {
+      "type": "string",
+      "title": "Tenant Id"
+     },
+     "course_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Course Id"
+     },
+     "source_type": {
+      "type": "string",
+      "pattern": "^(lesson|policy|faq)$",
+      "title": "Source Type"
+     },
+     "source_id": {
+      "type": "string",
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Source Id"
+     },
+     "title": {
+      "type": "string",
+      "maxLength": 300,
+      "minLength": 1,
+      "title": "Title"
+     },
+     "content": {
+      "type": "string",
+      "maxLength": 200000,
+      "title": "Content"
+     },
+     "access_scope": {
+      "type": "string",
+      "pattern": "^(tenant|enrolled|staff)$",
+      "title": "Access Scope",
+      "default": "enrolled"
+     },
+     "retention_until": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Retention Until"
+     }
+    },
+    "type": "object",
+    "required": [
+     "tenant_id",
+     "source_type",
+     "source_id",
+     "title",
+     "content"
+    ],
+    "title": "DocIn"
+   },
+   "FileMeta": {
+    "properties": {
+     "filename": {
+      "type": "string",
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Filename"
+     },
+     "size_bytes": {
+      "type": "integer",
+      "maximum": 2097152.0,
+      "minimum": 1.0,
+      "title": "Size Bytes"
+     },
+     "content_type": {
+      "type": "string",
+      "title": "Content Type"
+     }
+    },
+    "type": "object",
+    "required": [
+     "filename",
+     "size_bytes",
+     "content_type"
+    ],
+    "title": "FileMeta"
+   },
+   "GradeIn": {
+    "properties": {
+     "questions": {
+      "items": {
+       "$ref": "#/components/schemas/Question"
+      },
+      "type": "array",
+      "maxItems": 200,
+      "minItems": 1,
+      "title": "Questions"
+     },
+     "answers": {
+      "additionalProperties": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "items": {
+          "type": "string"
+         },
+         "type": "array"
+        }
+       ]
+      },
+      "type": "object",
+      "title": "Answers"
+     }
+    },
+    "type": "object",
+    "required": [
+     "questions",
+     "answers"
+    ],
+    "title": "GradeIn"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "type": "array",
+      "title": "Detail"
+     }
+    },
+    "type": "object",
+    "title": "HTTPValidationError"
+   },
+   "IngestIn": {
+    "properties": {
+     "documents": {
+      "items": {
+       "$ref": "#/components/schemas/DocIn"
+      },
+      "type": "array",
+      "maxItems": 500,
+      "minItems": 1,
+      "title": "Documents"
+     }
+    },
+    "type": "object",
+    "required": [
+     "documents"
+    ],
+    "title": "IngestIn"
+   },
+   "LearnerIn": {
+    "properties": {
+     "learner_id": {
+      "type": "string",
+      "title": "Learner Id"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name",
+      "default": ""
+     },
+     "enrolled_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Enrolled At"
+     },
+     "status": {
+      "type": "string",
+      "title": "Status",
+      "default": "active"
+     },
+     "total_lessons": {
+      "type": "integer",
+      "minimum": 0.0,
+      "title": "Total Lessons"
+     },
+     "completed_lessons": {
+      "type": "integer",
+      "minimum": 0.0,
+      "title": "Completed Lessons"
+     },
+     "last_activity": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Last Activity"
+     },
+     "attempts": {
+      "items": {
+       "$ref": "#/components/schemas/AttemptIn"
+      },
+      "type": "array",
+      "title": "Attempts",
+      "default": []
+     },
+     "missed_assignments": {
+      "type": "integer",
+      "minimum": 0.0,
+      "title": "Missed Assignments",
+      "default": 0
+     }
+    },
+    "type": "object",
+    "required": [
+     "learner_id",
+     "enrolled_at",
+     "total_lessons",
+     "completed_lessons"
+    ],
+    "title": "LearnerIn"
+   },
+   "MetaIn": {
+    "properties": {
+     "files": {
+      "items": {
+       "$ref": "#/components/schemas/FileMeta"
+      },
+      "type": "array",
+      "maxItems": 10,
+      "title": "Files"
+     },
+     "due_at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Due At"
+     },
+     "submitted_at": {
+      "type": "string",
+      "title": "Submitted At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "files",
+     "submitted_at"
+    ],
+    "title": "MetaIn"
+   },
+   "Option": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "maxLength": 40,
+      "minLength": 1,
+      "title": "Id"
+     },
+     "text": {
+      "type": "string",
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Text"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "text"
+    ],
+    "title": "Option"
+   },
+   "Question": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "maxLength": 40,
+      "minLength": 1,
+      "title": "Id"
+     },
+     "type": {
+      "type": "string",
+      "enum": [
+       "single",
+       "multi"
+      ],
+      "title": "Type"
+     },
+     "prompt": {
+      "type": "string",
+      "minLength": 1,
+      "title": "Prompt"
+     },
+     "options": {
+      "items": {
+       "$ref": "#/components/schemas/Option"
+      },
+      "type": "array",
+      "maxItems": 10,
+      "minItems": 2,
+      "title": "Options"
+     },
+     "correct": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "minItems": 1,
+      "title": "Correct"
+     },
+     "points": {
+      "type": "integer",
+      "maximum": 100.0,
+      "minimum": 1.0,
+      "title": "Points",
+      "default": 1
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "type",
+     "prompt",
+     "options",
+     "correct"
+    ],
+    "title": "Question"
+   },
+   "RpcIn": {
+    "properties": {
+     "jsonrpc": {
+      "type": "string",
+      "title": "Jsonrpc",
+      "default": "2.0"
+     },
+     "id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "title": "Id"
+     },
+     "method": {
+      "type": "string",
+      "title": "Method"
+     },
+     "params": {
+      "type": "object",
+      "title": "Params",
+      "default": {}
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "method"
+    ],
+    "title": "RpcIn"
+   },
+   "RubricIn": {
+    "properties": {
+     "rubric": {
+      "items": {
+       "$ref": "#/components/schemas/Criterion"
+      },
+      "type": "array",
+      "minItems": 1,
+      "title": "Rubric"
+     },
+     "scores": {
+      "additionalProperties": {
+       "type": "number"
+      },
+      "type": "object",
+      "title": "Scores"
+     }
+    },
+    "type": "object",
+    "required": [
+     "rubric",
+     "scores"
+    ],
+    "title": "RubricIn"
+   },
+   "RunIn": {
+    "properties": {
+     "workflow": {
+      "type": "string",
+      "pattern": "^at_risk_outreach$",
+      "title": "Workflow"
+     },
+     "course_id": {
+      "type": "string",
+      "title": "Course Id"
+     }
+    },
+    "type": "object",
+    "required": [
+     "workflow",
+     "course_id"
+    ],
+    "title": "RunIn"
+   },
+   "ValidationError": {
+    "properties": {
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Location"
+     },
+     "msg": {
+      "type": "string",
+      "title": "Message"
+     },
+     "type": {
+      "type": "string",
+      "title": "Error Type"
+     }
+    },
+    "type": "object",
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError"
+   }
+  }
+ }
+}

@@ -1,0 +1,11 @@
+id: outreach
+version: outreach.v1
+owner: ai-platform@edusphere (synthetic)
+approved: true
+change_rationale: Supportive nudge for at-risk learners; must not mention scores of others.
+system: |
+  Write a short, kind message (max 60 words) encouraging the learner to continue. Mention the concrete next step.
+template: |
+  Learner first name: {name}
+  Reasons: {reasons}
+  Next step: {next_step}

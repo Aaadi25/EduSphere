@@ -1,0 +1,6 @@
+# Required reviewers (enable "Require review from Code Owners" in branch protection)
+*                                   @Aaadi25
+/apps/api/migrations/               @Aaadi25
+/services/py/app/ai/prompts/        @Aaadi25
+/services/py/evals/                 @Aaadi25
+/.github/workflows/                 @Aaadi25

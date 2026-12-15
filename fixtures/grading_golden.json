@@ -1,0 +1,16 @@
+{
+  "description": "Shared golden cases: Node (apps/api) and Python (services/py) graders must agree exactly.",
+  "questions": [
+    { "id": "q1", "type": "single", "prompt": "p", "options": [{ "id": "a", "text": "A" }, { "id": "b", "text": "B" }], "correct": ["b"], "points": 2 },
+    { "id": "q2", "type": "multi", "prompt": "p", "options": [{ "id": "a", "text": "A" }, { "id": "b", "text": "B" }, { "id": "c", "text": "C" }], "correct": ["a", "c"], "points": 3 },
+    { "id": "q3", "type": "single", "prompt": "p", "options": [{ "id": "a", "text": "A" }, { "id": "b", "text": "B" }], "correct": ["a"], "points": 1 }
+  ],
+  "cases": [
+    { "name": "all correct", "answers": { "q1": "b", "q2": ["c", "a"], "q3": "a" }, "score": 6, "max": 6, "percent": 100 },
+    { "name": "partial multi is wrong", "answers": { "q1": "b", "q2": ["a"], "q3": "a" }, "score": 3, "max": 6, "percent": 50 },
+    { "name": "extra multi option is wrong", "answers": { "q1": "b", "q2": ["a", "b", "c"], "q3": "b" }, "score": 2, "max": 6, "percent": 33.33 },
+    { "name": "empty answers", "answers": {}, "score": 0, "max": 6, "percent": 0 },
+    { "name": "duplicates ignored and unknown question ignored", "answers": { "q2": ["a", "a", "c"], "zz": "a" }, "score": 3, "max": 6, "percent": 50 },
+    { "name": "single given as list", "answers": { "q1": ["b"], "q3": ["a"] }, "score": 3, "max": 6, "percent": 50 }
+  ]
+}
