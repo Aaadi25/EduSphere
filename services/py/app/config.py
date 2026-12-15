@@ -26,6 +26,7 @@ class Settings(BaseSettings):
     retrieval_min_score: float = 0.15
     agent_max_steps: int = 12
     db_connect_timeout: int = 15
+    index_on_startup: bool = False  # true on Render: index lessons in background after seed
 
 
 @lru_cache

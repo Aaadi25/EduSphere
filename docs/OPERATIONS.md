@@ -13,7 +13,7 @@ Same images and code everywhere; only environment variables differ. No secret is
 | Service | Root Directory | Dockerfile | Health check | Key env vars |
 |---|---|---|---|---|
 | edusphere-api | `apps/api` | `./Dockerfile` | `/health` | `DATABASE_URL` (Neon **pooled**), `JWT_SECRET`, `INTERNAL_TOKEN`, `PAYMENT_WEBHOOK_SECRET`, `MEDIA_SIGNING_SECRET`, `CORS_ORIGIN`=web URL, `APP_URL`=web URL, `API_PUBLIC_URL`=api URL, `PY_SERVICE_URL`=py URL, `AI_ENABLED` |
-| edusphere-py | `services/py` | `./Dockerfile` | `/health` | `DATABASE_URL` (pooled), `INTERNAL_TOKEN` (same as API), `API_INTERNAL_URL`=api URL, `AI_PROVIDER=mock` |
+| edusphere-py | `services/py` | `./Dockerfile` | `/health` | `DATABASE_URL` (pooled), `INTERNAL_TOKEN` (same as API), `API_INTERNAL_URL`=api URL, `AI_PROVIDER=mock`, `INDEX_ON_STARTUP=true` (indexes lessons automatically, no local Python needed) |
 | edusphere-web | `apps/web` | `./Dockerfile` | `/login` | `API_URL`=api URL (read at request time, no rebuild) |
 
 Neon notes: remove `channel_binding=require`; app uses the pooled host (`-pooler`), migrations use the direct host. Neon scales to zero: pg `connectionTimeoutMillis=15000`, API starts listening first and retries the DB with backoff (`waitForDb`), `/health` does not touch the DB so Render health checks pass while Neon wakes.

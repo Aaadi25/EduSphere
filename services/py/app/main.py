@@ -26,6 +26,16 @@ from .db import connect
 logging.basicConfig(level=logging.INFO, format='{"ts":"%(asctime)s","level":"%(levelname)s","msg":%(message)s}')
 log = logging.getLogger("edusphere-py")
 app = FastAPI(title="EduSphere Python Service", version="1.0.0", description="Grading, analytics, retrieval and agent service. Internal: called by the Express API with x-internal-token.")
+_bg_tasks: set = set()
+
+
+@app.on_event("startup")
+async def _startup_index():
+    if get_settings().index_on_startup:
+        from .indexer import index_on_startup
+        t = asyncio.create_task(index_on_startup())
+        _bg_tasks.add(t)
+        t.add_done_callback(_bg_tasks.discard)
 
 
 def jlog(**kw) -> None:
